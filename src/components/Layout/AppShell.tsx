@@ -41,7 +41,7 @@ const NAV_ITEMS = [
 ];
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { user, signOut, isDemoMode } = useAuth();
+  const { user, signOut } = useAuth();
   const { gyms, selectedGymId, setSelectedGymId } = useGyms();
   const { mode, toggleMode } = useThemeMode();
   const location = useLocation();
@@ -61,7 +61,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <div>
             <div style={{ fontWeight: 800, fontSize: 15 }}>APEX GYM OS</div>
             <div className="muted" style={{ fontSize: 11 }}>
-              {isDemoMode ? 'Local Demo Mode' : 'Firebase Live'}
+              Multi-Branch Operations
             </div>
           </div>
         </div>

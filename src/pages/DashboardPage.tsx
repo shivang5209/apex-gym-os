@@ -4,7 +4,6 @@ import {
   Building2,
   ClipboardList,
   PackageCheck,
-  RefreshCw,
   Users,
 } from 'lucide-react';
 import { GlideReveal, ParallaxBanner } from '../components/Motion/ParallaxScroll';
@@ -16,12 +15,11 @@ import {
   MaintenanceTask,
   SupplyItem,
   Trainer,
-  resetDemoData,
   subscribeCollection,
 } from '../services/dataService';
 
 export const DashboardPage: React.FC = () => {
-  const { user, isDemoMode } = useAuth();
+  const { user } = useAuth();
   const { gyms, selectedGymId, getGymName } = useGyms();
   const [trainers, setTrainers] = useState<Trainer[]>([]);
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -64,13 +62,6 @@ export const DashboardPage: React.FC = () => {
         title={`Welcome back, ${user?.name ?? 'Team'}`}
         subtitle="Real-time pulse across your gym floors, equipment check-ins, stock availability, and facility readiness."
         imageUrl="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1600&q=80"
-        action={
-          isDemoMode ? (
-            <button className="btn btn-primary" onClick={resetDemoData}>
-              <RefreshCw size={15} /> Reset Demo Data
-            </button>
-          ) : undefined
-        }
       />
 
       <GlideReveal delayMs={60}>
