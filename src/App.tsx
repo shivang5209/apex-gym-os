@@ -6,6 +6,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { GymProvider } from './context/GymContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { db, isFirebaseConfigured } from './lib/firebase';
+import { AnalyticsPage } from './pages/AnalyticsPage';
 import { CustomersPage } from './pages/CustomersPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { GymsPage } from './pages/GymsPage';
@@ -96,6 +97,7 @@ const AppRoutes: React.FC = () => {
         />
         <Route path="/customers" element={<CustomersPage />} />
         <Route path="/visits" element={<VisitLogsPage />} />
+        <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/maintenance" element={<MaintenancePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

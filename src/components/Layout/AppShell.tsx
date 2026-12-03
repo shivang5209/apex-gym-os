@@ -8,6 +8,7 @@ import {
   LogOut,
   Moon,
   Package,
+  PieChart,
   Sparkles,
   Sun,
   Users,
@@ -34,6 +35,7 @@ const NAV_ITEMS = [
   { path: '/trainers', label: 'Trainers & Accounts', icon: UserCheck },
   { path: '/customers', label: 'Customers & Check-Ins', icon: Users },
   { path: '/visits', label: 'Visit & Trainer Sheet', icon: FileSpreadsheet },
+  { path: '/analytics', label: 'History & Charts', icon: PieChart },
   { path: '/inventory', label: 'Inventory & Supplies', icon: Package },
   { path: '/maintenance', label: 'Cleaning & Maintenance', icon: ClipboardCheck },
 ];
