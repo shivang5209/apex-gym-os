@@ -14,6 +14,7 @@ import { LoginPage } from './pages/LoginPage';
 import { MaintenancePage } from './pages/MaintenancePage';
 import { ServiceDownPage } from './pages/ServiceDownPage';
 import { TrainersPage } from './pages/TrainersPage';
+import { VisitLogsPage } from './pages/VisitLogsPage';
 import { canAccessRoute } from './utils/gymLogic';
 
 const ProtectedRoute: React.FC<{ path: string; children: React.ReactNode }> = ({
@@ -94,6 +95,7 @@ const AppRoutes: React.FC = () => {
           }
         />
         <Route path="/customers" element={<CustomersPage />} />
+        <Route path="/visits" element={<VisitLogsPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/maintenance" element={<MaintenancePage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

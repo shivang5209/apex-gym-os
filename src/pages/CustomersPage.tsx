@@ -172,7 +172,12 @@ export const CustomersPage: React.FC = () => {
                       <button
                         className={`btn ${c.checkedIn ? 'btn-ghost' : 'btn-primary'}`}
                         style={{ padding: '6px 12px', fontSize: 12 }}
-                        onClick={() => void toggleCustomerCheckIn(c)}
+                        onClick={() =>
+                          void toggleCustomerCheckIn(
+                            c,
+                            c.trainerId ? getTrainerName(c.trainerId) : undefined
+                          )
+                        }
                       >
                         {c.checkedIn ? <LogOut size={13} /> : <LogIn size={13} />}
                         {c.checkedIn ? 'Check Out' : 'Check In'}

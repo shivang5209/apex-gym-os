@@ -7,6 +7,7 @@ import {
   StaffMember,
   SupplyItem,
   Trainer,
+  VisitLog,
 } from '../types/models';
 
 export interface DemoStoreState {
@@ -18,6 +19,7 @@ export interface DemoStoreState {
   supplies: SupplyItem[];
   staff: StaffMember[];
   maintenanceTasks: MaintenanceTask[];
+  visitLogs: VisitLog[];
 }
 
 export const INITIAL_SEED_DATA: DemoStoreState = (() => {
@@ -297,6 +299,33 @@ export const INITIAL_SEED_DATA: DemoStoreState = (() => {
       dueDate: '2026-12-03',
     },
   ],
+  visitLogs: [
+    {
+      id: 'vis-1',
+      customerId: 'cust-1',
+      customerName: 'Aria Chen',
+      gymId: 'gym-downtown',
+      trainerId: 'tr-1',
+      trainerName: 'Marcus Vance',
+      visitDate: '2026-12-03',
+      checkInAt: '2026-12-03T17:15:00',
+      sessionType: 'trainer_session',
+      notes: 'HYROX sled & SkiErg conditioning block',
+    },
+    {
+      id: 'vis-2',
+      customerId: 'cust-2',
+      customerName: 'Liam O’Connor',
+      gymId: 'gym-downtown',
+      trainerId: 'tr-2',
+      trainerName: 'Elena Rostova',
+      visitDate: '2026-12-03',
+      checkInAt: '2026-12-03T16:40:00',
+      checkOutAt: '2026-12-03T18:05:00',
+      sessionType: 'trainer_session',
+      notes: 'Olympic snatch technique + ankle mobility',
+    },
+  ],
 };
 
   return {
@@ -308,5 +337,6 @@ export const INITIAL_SEED_DATA: DemoStoreState = (() => {
     supplies: raw.supplies.map((x) => ({ ...x, isExample: true })),
     staff: raw.staff.map((x) => ({ ...x, isExample: true })),
     maintenanceTasks: raw.maintenanceTasks.map((x) => ({ ...x, isExample: true })),
+    visitLogs: raw.visitLogs.map((x) => ({ ...x, isExample: true })),
   };
 })();

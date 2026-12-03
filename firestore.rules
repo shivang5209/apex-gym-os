@@ -73,5 +73,11 @@ service cloud.firestore {
       allow create, update: if isOwner() || isTrainer();
       allow delete: if isOwner();
     }
+
+    match /visitLogs/{visitId} {
+      allow read: if isOwner() || isTrainer();
+      allow create, update: if isOwner() || isTrainer();
+      allow delete: if isOwner();
+    }
   }
 }

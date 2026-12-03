@@ -130,3 +130,20 @@ export interface MaintenanceTask {
   notes?: string;
   isExample?: boolean;
 }
+
+export type VisitSessionType = 'gym_floor' | 'trainer_session' | 'assessment';
+
+export interface VisitLog {
+  id: string;
+  customerId: string;
+  customerName: string;
+  gymId: string;
+  trainerId?: string;
+  trainerName?: string;
+  visitDate: string;
+  checkInAt: string;
+  checkOutAt?: string;
+  sessionType: VisitSessionType;
+  notes?: string;
+  isExample?: boolean;
+}

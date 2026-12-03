@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom';
 import {
   Building2,
   ClipboardCheck,
+  FileSpreadsheet,
   LayoutDashboard,
   LogOut,
   Moon,
@@ -32,6 +33,7 @@ const NAV_ITEMS = [
   { path: '/gyms', label: 'Gym Branches', icon: Building2 },
   { path: '/trainers', label: 'Trainers & Accounts', icon: UserCheck },
   { path: '/customers', label: 'Customers & Check-Ins', icon: Users },
+  { path: '/visits', label: 'Visit & Trainer Sheet', icon: FileSpreadsheet },
   { path: '/inventory', label: 'Inventory & Supplies', icon: Package },
   { path: '/maintenance', label: 'Cleaning & Maintenance', icon: ClipboardCheck },
 ];

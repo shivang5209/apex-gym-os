@@ -21,6 +21,8 @@ import {
   StaffMember,
   SupplyItem,
   Trainer,
+  VisitLog,
+  VisitSessionType,
 } from '../types/models';
 import {
   canCheckOutEquipment,
@@ -73,6 +75,7 @@ export function clearDemoData() {
     supplies: [],
     staff: [],
     maintenanceTasks: [],
+    visitLogs: [],
   });
 }
 
@@ -180,12 +183,37 @@ export async function createTrainerWithAccount(
   await addRecord('trainers', { ...trainer, uid });
 }
 
-export async function toggleCustomerCheckIn(customer: Customer): Promise<void> {
+export async function toggleCustomerCheckIn(
+  customer: Customer,
+  trainerName?: string,
+  sessionType: VisitSessionType = customer.trainerId ? 'trainer_session' : 'gym_floor'
+): Promise<void> {
   const nextCheckedIn = !customer.checkedIn;
+  const now = new Date().toISOString();
   await updateRecord('customers', customer.id, {
     checkedIn: nextCheckedIn,
-    lastCheckIn: nextCheckedIn ? new Date().toISOString() : customer.lastCheckIn,
+    lastCheckIn: nextCheckedIn ? now : customer.lastCheckIn,
   });
+
+  if (nextCheckedIn) {
+    await addRecord('visitLogs', {
+      customerId: customer.id,
+      customerName: customer.name,
+      gymId: customer.gymId,
+      trainerId: customer.trainerId,
+      trainerName,
+      visitDate: now.slice(0, 10),
+      checkInAt: now,
+      sessionType,
+    });
+  } else if (!isFirebaseConfigured) {
+    const openVisit = demoStore.visitLogs.find(
+      (v) => v.customerId === customer.id && !v.checkOutAt
+    );
+    if (openVisit) {
+      await updateRecord('visitLogs', openVisit.id, { checkOutAt: now });
+    }
+  }
 }
 
 export async function checkOutEquipment(
@@ -263,4 +291,5 @@ export type {
   SupplyItem,
   StaffMember,
   MaintenanceTask,
+  VisitLog,
 };
