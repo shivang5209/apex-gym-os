@@ -17,6 +17,11 @@ service cloud.firestore {
       return isSignedIn() && userDoc().role == 'trainer';
     }
 
+    match /settings/site {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
     match /users/{userId} {
       allow read: if isSignedIn() && (request.auth.uid == userId || isOwner());
       allow create: if isSignedIn() && (request.auth.uid == userId || isOwner());
