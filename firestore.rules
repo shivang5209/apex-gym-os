@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isOwner() {
+      return isSignedIn() && userDoc().role == 'owner';
+    }
+
+    function isTrainer() {
+      return isSignedIn() && userDoc().role == 'trainer';
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isOwner());
+      allow create: if isSignedIn() && (request.auth.uid == userId || isOwner());
+      allow update, delete: if isOwner();
+    }
+
+    match /gyms/{gymId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner();
+    }
+
+    match /trainers/{trainerId} {
+      allow read: if isSignedIn();
+      allow create, delete: if isOwner();
+      allow update: if isOwner() || (isTrainer() && resource.data.uid == request.auth.uid);
+    }
+
+    match /customers/{customerId} {
+      allow read: if isOwner() || isTrainer();
+      allow create, delete: if isOwner();
+      allow update: if isOwner() || isTrainer();
+    }
+
+    match /equipment/{equipmentId} {
+      allow read: if isSignedIn();
+      allow create, delete: if isOwner();
+      allow update: if isOwner() || isTrainer();
+    }
+
+    match /equipmentLogs/{logId} {
+      allow read: if isSignedIn();
+      allow create: if isOwner() || isTrainer();
+      allow update, delete: if isOwner();
+    }
+
+    match /supplies/{supplyId} {
+      allow read: if isSignedIn();
+      allow create, delete: if isOwner();
+      allow update: if isOwner() || isTrainer();
+    }
+
+    match /staff/{staffId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner();
+    }
+
+    match /maintenanceTasks/{taskId} {
+      allow read: if isSignedIn();
+      allow create, update: if isOwner() || isTrainer();
+      allow delete: if isOwner();
+    }
+  }
+}
